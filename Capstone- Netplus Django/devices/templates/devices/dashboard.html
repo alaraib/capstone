@@ -1,0 +1,51 @@
+{% extends 'devices/base.html' %}
+
+{% block title %}Overview{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <p class="eyebrow">NETWORK OPERATIONS <span>/</span> OVERVIEW</p>
+    <div class="intro-row">
+        <div>
+            <h1>Network overview</h1>
+            <p class="intro-copy">A live view of registered infrastructure and service status.</p>
+        </div>
+        <a class="button button-secondary" href="{% url 'devices:inventory' %}">View inventory <span aria-hidden="true">&#8594;</span></a>
+    </div>
+</section>
+
+<section class="metrics-grid" aria-label="Device summary">
+    <article class="metric-card metric-total">
+        <p class="metric-label">Total devices</p>
+        <p class="metric-value">{{ total_devices }}</p>
+        <p class="metric-note">Registered in inventory</p>
+    </article>
+    <article class="metric-card metric-online">
+        <p class="metric-label">Online</p>
+        <p class="metric-value">{{ online_devices }}</p>
+        <p class="metric-note"><span class="status-dot status-dot-online"></span>Reporting online</p>
+    </article>
+    <article class="metric-card metric-offline">
+        <p class="metric-label">Offline</p>
+        <p class="metric-value">{{ offline_devices }}</p>
+        <p class="metric-note"><span class="status-dot status-dot-offline"></span>Currently offline</p>
+    </article>
+    <article class="metric-card metric-locations">
+        <p class="metric-label">Locations</p>
+        <p class="metric-value">{{ location_count }}</p>
+        <p class="metric-note">Distinct sites represented</p>
+    </article>
+</section>
+
+<section class="overview-actions" aria-labelledby="actions-title">
+    <div class="action-copy">
+        <p class="eyebrow">INVENTORY WORKSPACE</p>
+        <h2 id="actions-title">Manage your network devices</h2>
+        <p>Review device details, narrow the list with filters, or add a device through Django Admin.</p>
+    </div>
+    <div class="action-links">
+        <a class="button button-secondary" href="{% url 'devices:inventory' %}">Open inventory</a>
+        <a class="button button-primary" href="{% url 'admin:devices_device_add' %}">Add device</a>
+    </div>
+</section>
+{% endblock %}
